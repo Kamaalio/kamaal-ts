@@ -1,6 +1,6 @@
 import type { NonEmptyArray } from '../types/arrays.js';
 
-export function median(values: NonEmptyArray<number>): number;
+export function median(values: Readonly<NonEmptyArray<number>>): number;
 export function median(values: readonly number[]): number | undefined;
 export function median(values: readonly number[]): number | undefined {
   if (values.length === 0) {

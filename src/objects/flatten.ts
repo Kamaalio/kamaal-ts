@@ -1,5 +1,5 @@
 function _flatten<Result extends Record<string, unknown>>(
-  obj: Record<string, unknown>,
+  obj: object,
   recursiveContext?: { parentKey: string; result: Result }
 ): Result {
   const initialResult = recursiveContext?.result ?? ({} as unknown as Result);
@@ -7,10 +7,11 @@ function _flatten<Result extends Record<string, unknown>>(
 
   return Object.entries(obj).reduce<Result>((acc, [key, value]) => {
     const newKey = parentKey != null ? `${parentKey}.${key}` : key;
-    if (typeof value !== 'object') return { ...acc, [newKey]: value };
+    if (value === null || typeof value !== 'object')
+      return { ...acc, [newKey]: value };
     if (Array.isArray(value)) return { ...acc, [newKey]: value };
 
-    return _flatten(value as Record<string, unknown>, {
+    return _flatten(value, {
       parentKey: newKey,
       result: acc,
     });
@@ -18,7 +19,7 @@ function _flatten<Result extends Record<string, unknown>>(
 }
 
 export function flatten<Result extends Record<string, unknown>>(
-  obj: Record<string, unknown>
+  obj: object
 ): Result {
   return _flatten(obj);
 }

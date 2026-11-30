@@ -1,5 +1,5 @@
 export const compactMap = <TargetElement, TransformedElement>(
-  array: TargetElement[],
+  array: readonly TargetElement[],
   transformer: (
     value: TargetElement,
     index: number

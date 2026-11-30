@@ -1,5 +1,5 @@
 export function reversedForEach<Item>(
-  arr: Item[],
+  arr: ArrayLike<Item>,
   callback: (value: Item, index: number) => void
 ): void {
   const length = arr.length;

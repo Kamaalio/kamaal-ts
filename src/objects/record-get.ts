@@ -4,25 +4,22 @@ type KeyBaseType<Key extends string | number | symbol> = Key extends string
     ? number
     : symbol;
 
-function isRecordKey<
-  RecordType extends Record<string | number | symbol, unknown>,
->(record: RecordType, key: string | number | symbol): key is keyof RecordType {
+function isRecordKey<RecordType extends object>(
+  record: RecordType,
+  key: string | number | symbol
+): key is keyof RecordType {
   return key in record;
 }
 
 export function recordGet<
-  RecordType extends Record<string | number | symbol, unknown>,
+  RecordType extends object,
   Key extends keyof RecordType,
 >(record: RecordType, key: Key): RecordType[Key];
-export function recordGet<
-  RecordType extends Record<string | number | symbol, unknown>,
->(
+export function recordGet<RecordType extends object>(
   record: RecordType,
   key: KeyBaseType<keyof RecordType>
 ): RecordType[keyof RecordType] | undefined;
-export function recordGet<
-  RecordType extends Record<string | number | symbol, unknown>,
->(
+export function recordGet<RecordType extends object>(
   record: RecordType,
   key: KeyBaseType<keyof RecordType>
 ): RecordType[keyof RecordType] | undefined {

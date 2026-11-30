@@ -1,4 +1,4 @@
-export function prepended<T>(array: T[], newElement: T): T[] {
+export function prepended<T>(array: readonly T[], newElement: T): T[] {
   return [newElement].concat(array);
 }
 

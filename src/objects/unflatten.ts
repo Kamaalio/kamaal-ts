@@ -1,5 +1,4 @@
 import type { NonEmptyArray } from '../types/arrays.js';
-import type { Character } from '../types/strings.js';
 
 function setNestedValue<Result extends object>(
   obj: Result,
@@ -19,7 +18,7 @@ function setNestedValue<Result extends object>(
 
 export function unflatten<Result extends object, Delimiter extends string>(
   data: object,
-  delimiter: Character<Delimiter>
+  delimiter: Delimiter
 ): Result {
   const initialResult = {} as unknown as Result;
 

@@ -1,4 +1,4 @@
-export function invariant<Assertion extends boolean>(
+export function invariant<Assertion>(
   assertion: Assertion,
   message?: string
 ): asserts assertion {
