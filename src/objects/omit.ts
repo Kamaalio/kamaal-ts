@@ -3,7 +3,7 @@ export const omit = <
   Field extends keyof TargetObject,
 >(
   object: TargetObject,
-  toOmit: Field[] | Field
+  toOmit: readonly Field[] | Field
 ): Omit<TargetObject, Field> => {
   const fieldsToOmit = (Array.isArray(toOmit) ? toOmit : [toOmit]).map((key) =>
     String(key)

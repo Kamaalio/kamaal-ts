@@ -1,5 +1,5 @@
 export function chunked<Element>(
-  array: Element[],
+  array: readonly Element[],
   chunkSize: number
 ): Element[][] {
   let buffer: Element[] = [];

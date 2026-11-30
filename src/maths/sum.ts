@@ -1,4 +1,4 @@
-export const sum = (numbers: number[]): number => {
+export const sum = (numbers: readonly number[]): number => {
   return numbers.reduce((sum, item) => sum + item, 0);
 };
 

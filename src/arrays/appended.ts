@@ -1,4 +1,4 @@
-export function appended<T>(array: T[], newElement: T): T[] {
+export function appended<T>(array: readonly T[], newElement: T): T[] {
   return array.concat([newElement]);
 }
 

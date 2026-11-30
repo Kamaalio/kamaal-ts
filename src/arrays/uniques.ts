@@ -1,7 +1,7 @@
 export function uniques<TargetElement>(
-  array: TargetElement[]
+  values: Iterable<TargetElement>
 ): TargetElement[] {
-  return Array.from(new Set(array));
+  return Array.from(new Set(values));
 }
 
 export default uniques;
